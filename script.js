@@ -4,6 +4,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const timerElement = document.getElementById('timer');
     const smileyButton = document.getElementById('smiley');
     const difficultyButtons = document.querySelectorAll('.difficulty button');
+const customModal = document.getElementById('custom-modal');
+const customWidthInput = document.getElementById('custom-width');
+const customHeightInput = document.getElementById('custom-height');
+const customMinesInput = document.getElementById('custom-mines');
+const customSubmit = document.getElementById('custom-submit');
+const customCancel = document.getElementById('custom-cancel');
 
     let board = [];
     let width = 9;
@@ -179,32 +185,43 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
         const difficulty = button.dataset.difficulty;
         if (difficulty === 'custom') {
-            const customWidth = parseInt(prompt('请输入宽度（列数）：', '9'));
-            const customHeight = parseInt(prompt('请输入高度（行数）：', '9'));
-            const customMines = parseInt(prompt('请输入地雷数：', '10'));
-            if (isNaN(customWidth) || isNaN(customHeight) || isNaN(customMines) || customWidth < 1 || customHeight < 1 || customMines < 0 || customMines >= customWidth * customHeight) {
-                alert('无效输入，使用默认值。');
-                initGame('beginner');
-                return;
-            }
-            width = customWidth;
-            height = customHeight;
-            mines = customMines;
-            revealed = 0;
-            flags = 0;
-            time = 0;
-            gameOver = false;
-            firstClick = true;
-            clearInterval(timerInterval);
-            timerElement.textContent = '000';
-            flagsElement.textContent = padNumber(mines);
-            smileyButton.textContent = '☺';
-            generateBoard();
+            customModal.style.display = 'block';
         } else {
             initGame(difficulty);
         }
     });
 });
 
+    customSubmit.addEventListener('click', () => {
+    const customWidth = parseInt(customWidthInput.value);
+    const customHeight = parseInt(customHeightInput.value);
+    const customMines = parseInt(customMinesInput.value);
+    if (isNaN(customWidth) || isNaN(customHeight) || isNaN(customMines) || customWidth < 1 || customHeight < 1 || customMines < 0 || customMines >= customWidth * customHeight) {
+        alert('无效输入，使用默认值。');
+        customModal.style.display = 'none';
+        initGame('beginner');
+        return;
+    }
+    width = customWidth;
+    height = customHeight;
+    mines = customMines;
+    revealed = 0;
+    flags = 0;
+    time = 0;
+    gameOver = false;
+    firstClick = true;
+    clearInterval(timerInterval);
+    timerElement.textContent = '000';
+    flagsElement.textContent = padNumber(mines);
+    smileyButton.textContent = '☺';
+    generateBoard();
+    customModal.style.display = 'none';
+});
+
+customCancel.addEventListener('click', () => {
+    customModal.style.display = 'none';
     initGame('beginner');
+});
+
+initGame('beginner');
 });
