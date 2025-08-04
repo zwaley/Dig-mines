@@ -16,10 +16,18 @@ body {
 }
 
 .menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     background-color: #c0c0c0;
     padding: 2px;
     margin-bottom: 5px;
     border-bottom: 2px solid #808080;
+}
+
+.version-info {
+    font-size: 12px;
+    color: #000;
 }
 
 .game-info {

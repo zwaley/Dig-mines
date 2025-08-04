@@ -176,10 +176,35 @@ document.addEventListener('DOMContentLoaded', () => {
     smileyButton.addEventListener('click', () => initGame('beginner'));
 
     difficultyButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            initGame(button.dataset.difficulty);
-        });
+    button.addEventListener('click', () => {
+        const difficulty = button.dataset.difficulty;
+        if (difficulty === 'custom') {
+            const customWidth = parseInt(prompt('请输入宽度（列数）：', '9'));
+            const customHeight = parseInt(prompt('请输入高度（行数）：', '9'));
+            const customMines = parseInt(prompt('请输入地雷数：', '10'));
+            if (isNaN(customWidth) || isNaN(customHeight) || isNaN(customMines) || customWidth < 1 || customHeight < 1 || customMines < 0 || customMines >= customWidth * customHeight) {
+                alert('无效输入，使用默认值。');
+                initGame('beginner');
+                return;
+            }
+            width = customWidth;
+            height = customHeight;
+            mines = customMines;
+            revealed = 0;
+            flags = 0;
+            time = 0;
+            gameOver = false;
+            firstClick = true;
+            clearInterval(timerInterval);
+            timerElement.textContent = '000';
+            flagsElement.textContent = padNumber(mines);
+            smileyButton.textContent = '☺';
+            generateBoard();
+        } else {
+            initGame(difficulty);
+        }
     });
+});
 
     initGame('beginner');
 });
