@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扫雷</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="menu">
+            <span>游戏(G)</span>
+            <!-- 可以添加下拉菜单，但为简单起见，这里用按钮 -->
+        </div>
+        <div class="game-info">
+            <div id="flags">000</div>
+            <button id="smiley">☺</button>
+            <div id="timer">000</div>
+        </div>
+        <div id="game-board"></div>
+        <div class="difficulty">
+            <button data-difficulty="beginner">基础</button>
+            <button data-difficulty="intermediate">中级</button>
+            <button data-difficulty="expert">专家</button>
+            <button data-difficulty="custom">自定</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
